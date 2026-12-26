@@ -1,545 +1,361 @@
 # Fluvial Network Organization and Valley Morphometry across the Ergani–Çermik Fold Belt, Southeastern Türkiye
 
 **Author:** Ahmet Solmaz  
-**Research Field:** Geomorphology | Structural Geomorphology | Fluvial Geomorphology | GIS | Remote Sensing  
-**Study Area:** Ergani–Çermik Region, Diyarbakır, Türkiye  
-**Primary Data:** Digital Elevation Model (DEM)  
-**Target Spatial Resolution:** Approximately 30 m  
-**Analysis Environment:** R / RStudio  
-**GIS Software:** R-based GIS workflow  
-**Research Period:** DEM-based geomorphometric assessment
+**Study Area:** Ergani and Çermik, Diyarbakır, Türkiye  
+**Research Domain:** Fluvial Geomorphology, Quantitative Geomorphometry, Terrain Analysis and Digital Elevation Modelling  
+**Analytical Environment:** R / RStudio  
+**DEM:** SRTM  
+**Coordinate Reference System:** EPSG:32637
+
+---
+
+## Abstract
+
+This study investigates the organization of the fluvial network and the morphometric characteristics of eight sub-basins across the Ergani–Çermik Fold Belt in southeastern Türkiye. The research area covers approximately 2,539.55 km² and comprises the districts of Ergani and Çermik. A digital elevation model (DEM) was used to characterize the topographic structure, drainage network, basin geometry, longitudinal channel profiles, and stream-gradient variations.
+
+The terrain analysis indicates a mean elevation of 910.10 m, with elevations ranging from 524.88 to 1,710.30 m. The mean slope is 5.89°, although local slope values reach 46.64°. The eight delineated sub-basins collectively cover approximately 2,539.54 km² and contain a reported total channel length of 528.21 km.
+
+Longitudinal profile analysis and the Stream Length–Gradient (SL) index reveal substantial variability among the sub-basins. The highest reported maximum SL values occur in SB-7 (2,853.62), SB-1 (2,522.18), and SB-3 (2,158.68). These variations indicate differences in channel-gradient characteristics and warrant further investigation in relation to topography, lithology, and structural controls.
+
+Pearson and Spearman correlation analyses reveal strong associations among several morphometric variables. However, because the statistical sample consists of only eight sub-basins, these relationships are interpreted as exploratory rather than conclusive evidence.
+
+The study provides a quantitative framework for examining drainage organization and basin-scale geomorphometric variability across the Ergani–Çermik region. The reliability of selected morphometric indices, particularly Form Factor, asymmetry factor, and transverse topographic symmetry factor, requires further methodological verification before final interpretation.
+
+**Keywords:** Fluvial geomorphology; drainage network; basin morphometry; longitudinal profiles; Stream Length–Gradient index; DEM; Ergani; Çermik; southeastern Türkiye.
 
 ---
 
 ## 1. Introduction
 
-The Ergani–Çermik region of southeastern Türkiye is situated within the tectonically complex fold-and-thrust belt of southeastern Anatolia. Its landscape is characterized by contrasting relief units, folded structures, dissected slopes, river valleys and drainage systems.
+Fluvial networks are important components of landscape organization and geomorphic evolution. Their spatial arrangement, channel gradients, drainage density, and basin geometry reflect the interaction of topography, lithology, structural controls, and surface processes.
 
-The geomorphological development of this region has been associated with the interaction of tectonic, fluvial and volcanic processes. Previous geographical research has emphasized the importance of structural landforms, the Ergani Basin, the Çermik Anticline, the Sallar Depression and the historical drainage organization of the region.
+Quantitative geomorphometric analysis provides a systematic approach to investigating these relationships. Digital elevation models allow the extraction of terrain attributes, drainage networks, watershed boundaries, and longitudinal channel profiles.
 
-However, the quantitative investigation of drainage-network geometry, valley morphology and terrain organization provides an additional opportunity to examine the spatial expression of these geomorphological characteristics.
+The Ergani–Çermik region is an appropriate geographical setting for examining spatial variations in drainage organization and basin morphology. Its topographic variability provides an opportunity to investigate differences in basin geometry and channel-gradient characteristics.
 
-This research proposes a DEM-based quantitative assessment of fluvial network organization and valley morphology across the Ergani–Çermik Fold Belt.
-
-The study will integrate terrain analysis, drainage-network extraction, longitudinal river profiles, valley morphometry and spatial statistical techniques within a reproducible R-based GIS environment.
-
-The principal aim is to investigate how drainage networks and valley forms are spatially organized across a structurally complex geomorphological landscape.
-
-## 2. Research Objectives
-
-The main objective is to investigate the spatial organization of drainage networks and the morphometric characteristics of valleys in the Ergani–Çermik region.
+The principal objective of this research is to evaluate the morphometric organization of eight sub-basins and examine the spatial variability of their fluvial characteristics.
 
 The specific objectives are:
 
-1. To characterize the regional topographic configuration using a 30 m Digital Elevation Model.
-2. To extract and classify the drainage network using DEM-based hydrological modelling.
-3. To examine the spatial relationship between drainage-network orientation and regional terrain organization.
-4. To quantify drainage-network geometry and basin morphometry.
-5. To investigate longitudinal river-profile characteristics and channel-gradient variations.
-6. To identify potential drainage asymmetry and topographic anomalies.
-7. To evaluate valley cross-sectional morphology and relative valley dimensions.
-8. To compare geomorphometric characteristics among selected subcatchments.
-9. To investigate whether the observed spatial patterns are consistent with the known structural and fluvial context of the region.
+1. To characterize the regional elevation and slope distribution.
+2. To delineate and compare the eight sub-basins.
+3. To quantify selected basin morphometric parameters.
+4. To investigate longitudinal channel-profile characteristics.
+5. To evaluate spatial variations in the Stream Length–Gradient index.
+6. To examine statistical relationships among morphometric variables.
+7. To identify methodological limitations and potential directions for further geomorphological investigation.
 
-## 3. Research Questions
+---
 
-The study will address the following questions:
+## 2. Study Area
 
-- How is the drainage network spatially organized across the Ergani–Çermik Fold Belt?
-- Do drainage-network orientations show systematic spatial relationships with the regional topographic configuration?
-- How do valley dimensions and cross-sectional characteristics vary across the study area?
-- What differences exist in the longitudinal profiles of selected drainage channels?
-- Where do significant channel-gradient changes occur?
-- Do drainage asymmetry and topographic indicators reveal spatially organized geomorphometric anomalies?
-- Can multivariate analysis identify distinct geomorphometric groups among the selected subcatchments?
-- To what extent can DEM-derived evidence contribute to the interpretation of regional fluvial geomorphology?
+The study area is located across the Ergani–Çermik region of Diyarbakır Province, southeastern Türkiye.
 
-## 4. Study Area
+The total delineated area is approximately **2,539.55 km²**.
 
-The study area covers the Ergani–Çermik region of Diyarbakır Province, southeastern Türkiye.
+| District | Area (km²) | Perimeter (km) |
+|---|---:|---:|
+| Çermik | 941.62 | 150.56 |
+| Ergani | 1,597.93 | 199.69 |
+| **Total** | **2,539.55** | — |
 
-The geographical framework will include selected terrain units and drainage systems associated with the Ergani Basin, Çermik surroundings and the intervening folded landscape.
+Ergani represents approximately 62.9% of the study area, whereas Çermik accounts for approximately 37.1%.
 
-The study boundary will be generated using openly accessible administrative boundaries and a reproducible spatial selection procedure in R.
+The spatial distribution of elevation and slope provides the topographic context for interpreting the drainage network and basin morphometry.
 
-The final study extent will be adjusted according to:
+**Figure 1.** Geographical location and boundaries of the Ergani–Çermik study area.  
+**Figure 2.** Spatial distribution of elevation derived from the DEM.  
+**Figure 3.** Slope distribution across the study area.
 
-- Regional drainage organization.
-- Topographic continuity.
-- DEM coverage.
-- Hydrological connectivity.
-- Computational limitations.
+---
 
-The analysis will focus on selected drainage systems and subcatchments rather than attempting to process an unnecessarily large regional DEM at once.
+## 3. Data and Methods
 
-## 5. Data Sources
+### 3.1. Digital Elevation Model and Quality Assessment
 
-All primary datasets will be retrieved programmatically using R.
+The terrain analysis was based on an SRTM-derived digital elevation model. The DEM was processed using the Universal Transverse Mercator coordinate system, zone 37N (EPSG:32637).
 
-| Dataset | Source | Application |
-|---|---|---|
-| Digital Elevation Model | NASA SRTM | Terrain and valley analysis |
-| Administrative boundaries | GADM | Study-area definition |
-| River network reference | HydroRIVERS / OpenStreetMap | Drainage validation |
-| Hydrological reference | HydroSHEDS | Drainage comparison |
-| Geological context (optional) | Public geological data | Regional interpretation |
+The reported DEM resolution is approximately 59.7 m in both horizontal directions.
 
-### 5.1 Digital Elevation Model
+| Parameter | Value |
+|---|---:|
+| Coordinate Reference System | EPSG:32637 |
+| X resolution | 59.7 m |
+| Y resolution | 59.7 m |
+| Minimum elevation | 524.88 m |
+| Maximum elevation | 1,710.30 m |
+| Mean elevation | 910.10 m |
+| Standard deviation | 166.27 m |
+| NoData cells | 621,442 |
 
-The primary elevation dataset will be the Shuttle Radar Topography Mission (SRTM) DEM.
+The reported raster resolution and NoData distribution should be considered when interpreting local terrain and channel-gradient measurements. The large number of NoData cells requires an additional check of the raster extent and valid-data coverage.
 
-The target spatial resolution will be approximately 30 m.
+### 3.2. Terrain Morphometry
 
-The DEM will be acquired through R-based data-access procedures.
+The following terrain parameters were evaluated:
 
-Preprocessing operations will include:
+- Elevation
+- Slope
+- Aspect
+- Topographic Position Index (TPI)
+- Terrain Ruggedness Index (TRI)
+- Local relief
 
-- Spatial cropping.
-- Projection transformation.
-- Raster quality inspection.
-- No-data assessment.
-- Hydrological conditioning.
-- Depression filling.
-- Flow-direction calculation.
-- Flow-accumulation calculation.
+These variables provide complementary information about regional topographic structure.
 
-The original DEM will be retained separately from the hydrologically conditioned DEM.
+### 3.3. Drainage Network Extraction
 
-This distinction is necessary because hydrological conditioning may modify elevation values and should not influence the original terrain-morphometry measurements.
+The drainage network was extracted using a DEM-based hydrological workflow. Different flow-accumulation thresholds were evaluated to examine their influence on the estimated drainage network.
 
-### 5.2 Reference Hydrography
+The reported threshold test is summarized below.
 
-Open hydrographic datasets will be used to assess the spatial consistency of DEM-derived drainage networks.
+| Threshold (cells) | Estimated length (km) | Estimated drainage density (km/km²) |
+|---:|---:|---:|
+| 250 | 483.15 | 0.190 |
+| 500 | 483.15 | 0.190 |
+| 1,000 | 483.15 | 0.190 |
+| 2,500 | 1,098.18 | 0.432 |
+| 5,000 | 2,152.48 | 0.848 |
 
-The reference network will not automatically replace the DEM-derived drainage network.
+The threshold experiment demonstrates that the estimated drainage-network length is sensitive to the selected extraction threshold. The identical values for the first three thresholds should be checked against the underlying raster-processing workflow.
 
-Differences between the datasets will be evaluated in relation to:
+### 3.4. Basin Morphometry
 
-- Spatial resolution.
-- Channel representation.
-- Drainage initiation thresholds.
-- Source-data characteristics.
-- Positional accuracy.
+Eight sub-basins were delineated and evaluated using selected morphometric parameters, including basin area, perimeter, total channel length, drainage density, stream frequency, drainage texture, relief, and selected shape or asymmetry indices.
 
-### 5.3 Geological Context
+The combined area of the eight sub-basins is 2,539.54 km², which is consistent with the reported study-area total within rounding differences.
 
-Available geological information may be incorporated as supplementary evidence where suitable public datasets can be obtained.
+### 3.5. Longitudinal Profile Analysis
 
-Geological boundaries will not be inferred solely from the DEM.
+Longitudinal profiles were evaluated to characterize elevation changes along the extracted stream channels.
 
-Where geological data are unavailable, interpretations concerning folds, faults and lithological controls will be restricted to published regional literature and geomorphometric evidence.
+The analysis included the number of observations, profile distance, minimum elevation, mean elevation, maximum elevation, mean slope, and maximum slope.
 
-## 6. Methodological Framework
+### 3.6. Stream Length–Gradient Index
 
-The research will be conducted through twelve analytical stages.
+The Stream Length–Gradient index was used to examine variations in channel-gradient characteristics.
 
-### Stage 1. Data Acquisition and Study-Area Preparation
-
-The first stage will establish the reproducible spatial framework.
-
-Procedures:
-
-- Download administrative boundaries.
-- Identify the Ergani and Çermik study region.
-- Define the analysis boundary.
-- Retrieve the SRTM DEM.
-- Reproject all spatial datasets.
-- Inspect raster resolution and data quality.
-- Prepare the study-area DEM.
-
-### Stage 2. Digital Terrain Analysis
-
-The principal terrain variables will be derived from the original DEM.
-
-The following parameters will be calculated:
-
-| Variable | Purpose |
-|---|---|
-| Elevation | Regional altitude distribution |
-| Slope | Surface inclination |
-| Aspect | Slope orientation |
-| Hillshade | Terrain visualization |
-| Local relief | Relative elevation differences |
-| Terrain Ruggedness Index | Surface irregularity |
-| Topographic Position Index | Relative topographic position |
-| Curvature | Terrain-shape characteristics |
-
-Curvature analysis will include appropriate smoothing and scale considerations to reduce sensitivity to DEM noise.
-
-### Stage 3. Hydrological Conditioning and Flow Modelling
-
-The DEM will be prepared for drainage-network extraction.
-
-The following procedures will be performed:
-
-- Depression identification.
-- Depression filling.
-- Flow-direction modelling.
-- Flow-accumulation calculation.
-- Drainage initiation threshold testing.
-- Hydrological connectivity assessment.
-
-Multiple drainage thresholds will be evaluated to investigate how channel density and network configuration respond to extraction parameters.
-
-### Stage 4. Drainage Network Extraction
-
-The drainage network will be extracted from the flow-accumulation raster.
-
-The resulting drainage channels will be classified using the Strahler stream-ordering system.
-
-The analysis will include:
-
-- Stream-order distribution.
-- Stream-segment number.
-- Total stream length.
-- Mean stream length.
-- Drainage-network density.
-- Drainage orientation.
-- Drainage junction distribution.
-
-The extracted network will be compared with available reference hydrography.
-
-### Stage 5. Drainage Network Orientation Analysis
-
-Drainage orientation will be examined to investigate the spatial organization of channel systems.
-
-The analysis will include:
-
-- Channel-segment azimuth.
-- Direction-frequency distributions.
-- Circular statistical summaries.
-- Orientation differences between subcatchments.
-- Spatial variation in drainage directions.
-
-Circular statistics will be used because azimuth is a directional variable.
-
-Orientation patterns will be interpreted as geomorphometric observations rather than direct evidence of fault or fold orientations.
-
-### Stage 6. Subcatchment Delineation
-
-Selected subcatchments will be automatically delineated using DEM-derived flow directions.
-
-The procedure will include:
-
-- Outlet identification.
-- Flow-path inspection.
-- Catchment boundary generation.
-- Basin area calculation.
-- Basin perimeter calculation.
-- Hydrological connectivity checks.
-
-Subcatchments will be selected according to consistent spatial and hydrological criteria.
-
-### Stage 7. Valley Morphometric Analysis
-
-Valley morphology will be evaluated using DEM-derived terrain profiles.
-
-The analysis will include:
-
-- Valley-floor width.
-- Valley-side slope.
-- Relative valley depth.
-- Cross-sectional elevation profiles.
-- Valley-width-to-depth relationships.
-- Valley asymmetry.
-- Cross-sectional morphological variability.
-
-Cross-sections will be generated at reproducible intervals along selected drainage corridors.
-
-Valley-floor boundaries will be estimated using explicit topographic criteria and manually checked where necessary.
-
-### Stage 8. Drainage Asymmetry and Morphometric Indicators
-
-The study will calculate selected geomorphometric indicators.
-
-These will include:
-
-**Asymmetry Factor (AF)**
-
-\[
-AF = 100 \times \frac{A_r}{A_t}
-\]
-
-Where:
-
-- \(A_r\): Area of the right side of the basin relative to the downstream direction.
-- \(A_t\): Total basin area.
-
-**Transverse Topographic Symmetry Factor (T)**
-
-\[
-T = \frac{D_a}{D_d}
-\]
-
-Where:
-
-- \(D_a\): Distance between the basin midline and the active channel.
-- \(D_d\): Distance between the basin midline and the basin divide.
-
-**Bifurcation Ratio (Rb)**
-
-\[
-R_b = \frac{N_u}{N_{u+1}}
-\]
-
-Where:
-
-- \(N_u\): Number of streams of order \(u\).
-- \(N_{u+1}\): Number of streams of the next higher order.
-
-These indicators will be evaluated together with the regional terrain configuration.
-
-They will not be interpreted independently as definitive evidence of active tectonics.
-
-### Stage 9. Longitudinal River Profile Analysis
-
-Longitudinal profiles will be extracted for selected drainage channels.
-
-The following parameters will be evaluated:
-
-- Channel length.
-- Source elevation.
-- Outlet elevation.
-- Total elevation drop.
-- Channel gradient.
-- Local slope variations.
-- Profile concavity.
-- Potential knickpoint locations.
-
-Channel-gradient changes will be identified using reproducible profile-analysis procedures.
-
-Potential knickpoints will be treated as geomorphological features requiring further verification, rather than automatic indicators of tectonic activity.
-
-### Stage 10. Stream Length–Gradient Analysis
-
-The Stream Length–Gradient (SL) index will be calculated for selected drainage channels.
+The index is conventionally expressed as:
 
 \[
 SL = \left(\frac{\Delta H}{\Delta L}\right)L
 \]
 
-Where:
+where:
 
-- \(\Delta H\): Elevation difference along the selected channel segment.
-- \(\Delta L\): Length of the selected channel segment.
-- \(L\): Distance from the channel head to the midpoint of the selected segment.
+- \(\Delta H\) represents the elevation difference along a channel segment;
+- \(\Delta L\) represents the horizontal length of that segment;
+- \(L\) represents the channel distance from the source to the midpoint of the segment.
 
-The spatial distribution of SL values will be compared with channel profiles and local relief.
+The reported analysis uses a segment length of 500 m. Interpretation requires confirmation that segment distances and elevation differences were measured consistently along each individual channel.
 
-Interpretation will account for the effects of lithology, channel geometry, DEM resolution and drainage-network extraction.
+### 3.7. Statistical Analysis
 
-### Stage 11. Comparative Statistical Analysis
+Pearson and Spearman correlation matrices were used to examine associations among basin morphometric variables.
 
-The geomorphometric properties of the selected subcatchments will be compared using:
+Pearson correlation evaluates linear associations, whereas Spearman correlation evaluates monotonic relationships based on ranks.
 
-- Descriptive statistics.
-- Pearson correlation.
-- Spearman rank correlation.
-- Circular statistical analysis.
-- Principal Component Analysis (PCA).
-- Hierarchical Cluster Analysis.
-- Standardized morphometric comparisons.
-
-PCA will identify the principal dimensions of geomorphometric variability.
-
-Hierarchical clustering will identify groups of subcatchments with similar terrain and drainage characteristics.
-
-Correlated parameters will be examined to reduce redundancy in the interpretation.
-
-### Stage 12. Integrated Geomorphological Interpretation
-
-The final stage will integrate the results of terrain, drainage, valley and statistical analyses.
-
-The interpretation will focus on:
-
-- Regional drainage organization.
-- Valley morphology.
-- Topographic contrasts.
-- Channel-profile characteristics.
-- Drainage asymmetry.
-- Spatially distributed geomorphometric anomalies.
-- Relationships with the published structural and geomorphological context.
-
-The conclusions will distinguish between directly measured geomorphometric properties and interpretations that require independent geological or field evidence.
-
-## 7. R Packages and Computational Environment
-
-The complete workflow will be conducted in RStudio.
-
-| Package | Application |
-|---|---|
-| terra | Raster processing |
-| sf | Vector spatial analysis |
-| elevatr | DEM acquisition |
-| geodata | Geographic boundary acquisition |
-| whitebox | Hydrological and terrain processing |
-| exactextractr | Zonal raster statistics |
-| dplyr | Data manipulation |
-| tidyr | Data organization |
-| ggplot2 | Scientific visualization |
-| ggspatial | Cartographic production |
-| circular | Directional statistics |
-| factoextra | PCA and clustering visualization |
-| corrplot | Correlation analysis |
-| units | Spatial measurement management |
-
-The workflow will not require ArcGIS, QGIS or Google Earth Engine.
-
-## 8. Expected Research Outputs
-
-The project will generate a reproducible collection of maps, figures, statistical tables and derived spatial datasets.
-
-### 8.1 Terrain Analysis
-
-- Regional elevation map.
-- Slope distribution map.
-- Aspect map.
-- Hillshade map.
-- Terrain ruggedness map.
-- Topographic position map.
-- Curvature maps.
-- Local relief map.
-
-### 8.2 Drainage Network Analysis
-
-- Extracted drainage network.
-- Strahler stream-order map.
-- Drainage orientation map.
-- Stream-order frequency plots.
-- Drainage density map.
-- Subcatchment boundary map.
-
-### 8.3 Valley Morphometry
-
-- Valley cross-sectional profiles.
-- Valley width and depth comparisons.
-- Valley asymmetry maps.
-- Cross-sectional terrain comparisons.
-- Relative valley-depth distributions.
-
-### 8.4 River Profile Analysis
-
-- Longitudinal river profiles.
-- Comparative channel profiles.
-- Channel-gradient distributions.
-- Stream Length–Gradient index plots.
-- Potential knickpoint screening maps.
-
-### 8.5 Statistical Analysis
-
-- Correlation matrices.
-- PCA biplots.
-- Explained-variance plots.
-- Hierarchical clustering dendrograms.
-- Comparative morphometric tables.
-- Drainage orientation frequency diagrams.
-
-All figures will be generated with consistent scientific cartographic standards.
-
-## 9. Scientific Contribution
-
-The main contribution of this research is the quantitative reassessment of drainage-network organization and valley morphology across the Ergani–Çermik Fold Belt.
-
-Previous regional geomorphological studies have described the structural and fluvial development of this landscape.
-
-The present research will complement that geographical framework through a reproducible DEM-based analytical approach.
-
-In particular, the integration of drainage orientation, valley cross-sections, longitudinal profiles, drainage asymmetry and multivariate geomorphometric analysis will provide a systematic description of spatial variations in the regional fluvial landscape.
-
-The project will also establish a transferable R-based workflow for the quantitative analysis of structurally complex drainage systems.
-
-The research does not assume that every geomorphometric anomaly represents tectonic activity. Instead, it aims to identify spatial patterns that can be evaluated in relation to regional geological and geomorphological evidence.
-
-## 10. Quality Control and Limitations
-
-Several methodological limitations will be explicitly considered.
-
-1. A 30 m DEM cannot resolve all narrow valleys, small channels and minor landforms.
-2. Drainage-network extraction depends on the selected contributing-area threshold.
-3. Hydrological conditioning may modify original elevation values.
-4. Channel orientation can be influenced by topography, lithology and drainage-network hierarchy.
-5. Valley cross-section measurements depend on transect placement and valley-floor identification.
-6. Stream Length–Gradient anomalies may have several possible geomorphological explanations.
-7. DEM-derived indicators alone cannot establish active faulting or tectonic uplift.
-8. Independent geological information and field observations will be necessary for stronger causal interpretations.
-
-Sensitivity analysis will be conducted for drainage thresholds, profile sampling intervals and terrain-processing parameters.
-
-## 11. Reproducibility and Repository Structure
-
-The repository will be organized into independent R scripts.
-
-```text
-Ergani-Cermik-Fluvial-Geomorphology/
-│
-├── README.md
-│
-├── R/
-│   ├── 01_package_installation.R
-│   ├── 02_data_acquisition.R
-│   ├── 03_study_area_preparation.R
-│   ├── 04_dem_preprocessing.R
-│   ├── 05_terrain_analysis.R
-│   ├── 06_hydrological_modelling.R
-│   ├── 07_drainage_network_extraction.R
-│   ├── 08_subcatchment_delineation.R
-│   ├── 09_drainage_orientation.R
-│   ├── 10_valley_morphometry.R
-│   ├── 11_drainage_asymmetry.R
-│   ├── 12_longitudinal_profiles.R
-│   ├── 13_stream_length_gradient.R
-│   ├── 14_statistical_analysis.R
-│   └── 15_final_visualization.R
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── derived/
-│
-├── results/
-│   ├── figures/
-│   ├── maps/
-│   └── tables/
-│
-└── documentation/
-    ├── methodology.md
-    └── data_sources.md
-```
-
-Large raster datasets will not be committed unnecessarily to GitHub.
-
-The repository will preserve the scripts, processing parameters, metadata, derived tables and selected scientific figures.
-
-## 12. Conclusion
-
-This research will investigate the spatial organization of fluvial networks and valley morphology across the Ergani–Çermik Fold Belt in southeastern Türkiye.
-
-By integrating DEM-based terrain analysis, hydrological modelling, drainage orientation, valley cross-sections, river longitudinal profiles and statistical geomorphometry, the project aims to provide a quantitative assessment of regional fluvial landscape characteristics.
-
-The complete workflow will be implemented in R, using openly accessible geospatial datasets and reproducible analytical procedures.
-
-The study is designed to complement existing regional geomorphological research through a systematic and quantitative investigation of drainage-network organization and valley morphology.
+Because only eight sub-basins were included, correlation results are treated as exploratory. Statistical significance testing, confidence intervals, and sensitivity analyses should accompany any stronger inferential claims.
 
 ---
 
-## References and Data Sources
+## 4. Results
 
-1. Karadoğan, S. (2009). Ergani-Çermik (Diyarbakır) Arasındaki Kenar Kıvrımları Kuşağı ve Çevresinin Jeomorfolojik Özellikleri. *Nature Sciences*, 4(4), 255–282. https://dergipark.org.tr/tr/pub/nwsanature/article/130561
+### 4.1. Regional Topographic Characteristics
 
-2. Strahler, A. N. (1952). Hypsometric (area-altitude) analysis of erosional topography. *Geological Society of America Bulletin*, 63, 1117–1142.
+The regional elevation ranges from 524.88 to 1,710.30 m, with a mean of 910.10 m and a standard deviation of 166.27 m.
 
-3. Hack, J. T. (1973). Stream-profile analysis and stream-gradient index. *Journal of Research of the U.S. Geological Survey*, 1(4), 421–429.
+The mean slope is 5.89°, while the maximum reported slope reaches 46.64°. This indicates that the regional terrain contains both relatively gentle surfaces and locally steep terrain.
 
-4. NASA Earthdata. Shuttle Radar Topography Mission (SRTM). https://www.earthdata.nasa.gov/
+| Variable | Minimum | Mean | Standard deviation | Maximum |
+|---|---:|---:|---:|---:|
+| Elevation (m) | 524.879 | 910.101 | 166.275 | 1,710.301 |
+| Slope (°) | 0.000 | 5.892 | 6.014 | 46.641 |
+| Aspect (°) | 0.000 | 178.896 | 105.127 | 360.000 |
+| TPI | -13.782 | -0.003 | 1.566 | 20.260 |
+| TRI | 0.000 | 4.953 | 5.098 | 49.841 |
+| Local relief (m) | — | — | — | 435.799 |
 
-5. HydroSHEDS. Hydrological data and maps. https://www.hydrosheds.org/
+The mean TPI value is close to zero, suggesting that positive and negative relative topographic positions balance at the regional scale. However, the substantial range indicates local topographic contrasts.
 
-6. WhiteboxTools. Geospatial analysis platform. https://www.whiteboxgeo.com/
+The TRI results also indicate spatial variability in terrain ruggedness. Local relief reaches 435.799 m, although the statistical distribution of this variable is not available in the supplied summary.
 
-7. R Core Team. R: A Language and Environment for Statistical Computing. https://www.r-project.org/
+**Figure 4.** Topographic Position Index.  
+**Figure 5.** Terrain Ruggedness Index.  
+**Figure 6.** Local relief distribution.
+
+### 4.2. Basin Morphometric Characteristics
+
+The eight sub-basins display substantial variability in area, perimeter, channel length, drainage density, and relief.
+
+| Basin | Area (km²) | Perimeter (km) | Channel length (km) | Drainage density | Stream frequency | Relief (m) |
+|---|---:|---:|---:|---:|---:|---:|
+| SB-1 | 209.17 | 58.82 | 53.49 | 0.2557 | 0.00478 | 1,101.45 |
+| SB-2 | 350.97 | 81.11 | 72.56 | 0.2067 | 0.00285 | 710.06 |
+| SB-3 | 554.81 | 96.29 | 37.66 | 0.0679 | 0.00180 | 600.89 |
+| SB-4 | 194.13 | 77.41 | 3.81 | 0.0196 | 0.00515 | 374.70 |
+| SB-5 | 38.46 | 30.60 | 9.55 | 0.2484 | 0.02600 | 1,052.95 |
+| SB-6 | 252.10 | 83.09 | 93.70 | 0.3717 | 0.00397 | 1,061.65 |
+| SB-7 | 467.69 | 92.53 | 162.78 | 0.3481 | 0.00214 | 741.52 |
+| SB-8 | 472.21 | 90.13 | 94.66 | 0.2005 | 0.00212 | 752.55 |
+
+SB-3 is the largest sub-basin by area, covering approximately 554.81 km². SB-5 is the smallest, with an area of 38.46 km².
+
+SB-7 has the greatest reported total channel length (162.78 km), followed by SB-8 (94.66 km) and SB-6 (93.70 km).
+
+The highest drainage density is reported for SB-6 (0.3717 km/km²), followed by SB-7 (0.3481 km/km²). SB-4 has the lowest value (0.0196 km/km²).
+
+These contrasts indicate that basin area alone does not explain the spatial variation in drainage density. Differences in channel extraction, terrain characteristics, basin geometry, and potentially lithological conditions should be considered.
+
+The particularly low channel length and drainage density reported for SB-4 require a quality-control check to determine whether the extracted network adequately represents its drainage structure.
+
+**Figure 7.** Spatial distribution of the eight sub-basins.  
+**Figure 8.** Basin area and perimeter comparison.  
+**Figure 9.** Drainage density and stream frequency comparison.
+
+### 4.3. Longitudinal Profile Characteristics
+
+A total of 863 profile observations were reported across the eight sub-basins.
+
+| Basin | Observations | Maximum distance (km) | Minimum elevation (m) | Mean elevation (m) | Maximum elevation (m) | Mean slope (°) | Maximum slope (°) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SB-1 | 81 | 6.058 | 799.12 | 879.12 | 1,142.84 | 11.53 | 31.47 |
+| SB-2 | 114 | 8.563 | 804.58 | 1,255.24 | — | 8.39 | 29.75 |
+| SB-3 | 60 | 5.078 | 781.02 | 889.17 | 1,178.32 | 3.90 | 22.31 |
+| SB-4 | 31 | 0.076 | 763.54 | 764.34 | 765.16 | 1.08 | 1.44 |
+| SB-5 | 18 | 3.595 | 950.55 | 1,032.85 | 1,185.25 | 7.16 | 21.96 |
+| SB-6 | 158 | 13.569 | 699.81 | 903.36 | 1,417.10 | 12.13 | 34.82 |
+| SB-7 | 276 | 14.579 | 794.03 | 900.72 | 1,310.77 | 5.25 | 25.75 |
+| SB-8 | 153 | 14.579 | 795.23 | 997.70 | 1,367.52 | 6.23 | 32.66 |
+
+SB-6 exhibits the highest mean slope (12.13°), followed by SB-1 (11.53°). SB-4 has a very low mean slope (1.08°), but its reported maximum profile distance is only 0.076 km. This unusually short profile should be investigated before making direct comparisons with the other sub-basins.
+
+SB-7 has the greatest number of profile observations (276), while SB-5 has the fewest (18). The variation in observation numbers may reflect differences in channel length, sampling procedures, or extracted profile geometry.
+
+The profiles provide a basis for identifying channel-gradient variations. Nevertheless, interpretation of knickpoints or anomalous profile segments requires inspection of the actual longitudinal profile plots and the underlying elevation samples.
+
+**Figure 10–17.** Longitudinal channel profiles for SB-1 to SB-8.
+
+### 4.4. Stream Length–Gradient Index
+
+The SL analysis includes 133 channel segments with a nominal segment length of 500 m.
+
+| Basin | Segments | Minimum SL | Mean SL | Median SL | Maximum SL | Mean elevation difference (m) |
+|---|---:|---:|---:|---:|---:|---:|
+| SB-1 | 21 | 149.35 | 927.55 | 880.47 | 2,522.18 | 194.48 |
+| SB-2 | 17 | 234.03 | 1,308.45 | 813.66 | 3,336.40 | 184.63 |
+| SB-3 | 10 | 83.45 | 672.22 | 431.93 | 2,158.68 | 181.28 |
+| SB-4 | 2 | 1.53 | 1.58 | 1.58 | 1.62 | 1.19 |
+| SB-5 | 7 | 50.41 | 310.68 | 365.38 | 501.66 | 76.49 |
+| SB-6 | 27 | 76.11 | 687.51 | 532.07 | 2,030.81 | 102.12 |
+| SB-7 | 29 | 205.63 | 1,160.23 | 1,121.65 | 2,853.62 | 130.65 |
+| SB-8 | 20 | 25.08 | 583.52 | 422.30 | 1,452.35 | 57.04 |
+
+The highest maximum SL value occurs in SB-7 (2,853.62), followed by SB-2 (3,336.40) and SB-1 (2,522.18). Accordingly, SB-2 actually has the highest reported maximum SL value among the eight basins.
+
+The mean SL values are highest in SB-2 (1,308.45) and SB-7 (1,160.23). These values indicate substantial spatial differences in channel-gradient characteristics.
+
+However, SB-4 contains only two segments, making its summary statistics unsuitable for robust comparison with the other basins. The SL index is also sensitive to DEM resolution, channel extraction, segment length, and local lithological contrasts.
+
+High SL values should therefore be interpreted as locations requiring further geomorphological investigation rather than as direct evidence of active tectonic deformation.
+
+**Figure 18.** Spatial distribution of SL index values.  
+**Figure 19.** Comparison of SL index distributions among sub-basins.
+
+### 4.5. Pearson Correlation Analysis
+
+Pearson correlation analysis reveals several strong relationships among the selected morphometric variables.
+
+The strongest positive association is observed between stream frequency and drainage texture (r = 0.9821). A strong negative relationship occurs between perimeter and drainage texture (r = -0.9593).
+
+Relief is positively associated with AF (r = 0.8875). Drainage density also exhibits a positive association with relief (r = 0.7649).
+
+These relationships indicate that basin geometry, drainage-network characteristics, and relief are not statistically independent within the eight-basin sample.
+
+The correlations should be interpreted cautiously because several variables may share mathematical components or be affected by basin size.
+
+### 4.6. Spearman Correlation Analysis
+
+Spearman correlation produces particularly strong rank-based associations.
+
+Area and stream frequency show a perfect negative rank correlation (ρ = -1.0000), while perimeter and drainage texture also exhibit a perfect negative rank correlation (ρ = -1.0000).
+
+These perfect relationships should not be interpreted as definitive regional laws. With only eight observations, rank correlations can become extreme, especially when variables have strongly ordered or mathematically related values.
+
+A larger sample of sub-basins and additional statistical tests would be necessary to establish whether these relationships are robust.
+
+**Figure 20.** Pearson correlation matrix of basin morphometric variables.  
+**Figure 21.** Spearman correlation matrix of basin morphometric variables.
 
 ---
 
-**Prepared by Ahmet Solmaz**
+## 5. Discussion
 
-*Geography | Geomorphology | Climatology | Hydroclimatic Research | GIS & Remote Sensing*
+The results demonstrate considerable morphometric variability across the eight sub-basins of the Ergani–Çermik region.
+
+The contrast between SB-3, the largest basin, and SB-5, the smallest basin, illustrates the range of basin geometries represented in the study area. The differences in drainage density further indicate that basin size alone cannot account for the observed organization of the extracted drainage network.
+
+The longitudinal profile results reveal differences in channel-gradient characteristics. SB-6 and SB-1 exhibit relatively high mean profile slopes, whereas SB-4 has a very low mean slope and an unusually short reported profile. These findings suggest that the extracted channel profiles should be evaluated individually rather than treated as equivalent observations.
+
+The SL results identify several segments with comparatively high index values, particularly in SB-2, SB-7, and SB-1. Such locations may reflect local changes in channel gradient associated with topographic, lithological, or structural controls. Distinguishing among these explanations requires geological information and spatial examination of the corresponding channel segments.
+
+The correlation results reveal strong associations among morphometric variables, but the small sample size limits statistical inference. The relationships are best understood as preliminary patterns that can guide more detailed investigation.
+
+The analysis also identifies methodological issues that should be resolved before the results are used to support strong tectonic or structural interpretations. In particular, the Form Factor calculation must be revised, the AF and T-factor procedures must be validated, and the drainage-network hierarchy must be checked.
+
+---
+
+## 6. Methodological Limitations
+
+Several limitations should be acknowledged.
+
+1. The DEM has a reported resolution of approximately 59.7 m. Small channels and narrow valley features may therefore be incompletely represented.
+2. The number of valid DEM cells and the spatial distribution of NoData cells require further verification.
+3. The Form Factor values are constant across all basins and cannot be used for meaningful basin comparisons in their current form.
+4. Stream Number equals one for all basins, preventing the calculation of a meaningful bifurcation ratio.
+5. The AF and T-factor calculations require validation against standard geomorphometric definitions.
+6. The circular orientation statistic has a very low concentration value (ρ = 0.0416), indicating no clear directional concentration in the reported result.
+7. Correlation analyses are based on only eight sub-basins and should be treated as exploratory.
+8. SB-4 has very few SL segments and an unusually short longitudinal profile, limiting direct comparison with other basins.
+9. Geological and lithological datasets are needed before attributing channel anomalies to tectonic controls.
+
+---
+
+## 7. Scientific Contribution
+
+This study establishes a quantitative geomorphometric framework for examining fluvial-network organization across the Ergani–Çermik region.
+
+Its main contribution is the integration of terrain characteristics, basin morphometry, longitudinal profiles, and channel-gradient indices within a reproducible R-based workflow.
+
+The results provide a preliminary basis for identifying spatial contrasts among sub-basins and selecting locations for more detailed geomorphological investigation.
+
+The research also demonstrates the importance of methodological validation when applying automated DEM-based geomorphometric techniques to structurally complex landscapes.
+
+---
+
+## 8. Conclusion
+
+The study area covers approximately 2,539.55 km² and exhibits a broad elevation range from 524.88 to 1,710.30 m. The eight delineated sub-basins show substantial differences in area, drainage density, channel length, relief, and longitudinal profile characteristics.
+
+SB-3 is the largest basin, while SB-5 is the smallest. SB-7 has the greatest reported total channel length, and SB-6 has the highest reported drainage density.
+
+The SL analysis identifies high maximum values in SB-2, SB-7, and SB-1, indicating notable spatial variability in channel-gradient characteristics. These results provide a useful basis for further investigation but do not independently establish tectonic activity.
+
+Pearson and Spearman analyses reveal strong associations among several morphometric variables. Nevertheless, the limited number of sub-basins and the mathematical relationships among some variables require cautious interpretation.
+
+Overall, the study provides a preliminary quantitative assessment of fluvial-network organization and basin morphometry in the Ergani–Çermik region. Further validation of selected indices and integration of geological information will be essential for developing stronger geomorphological interpretations.
+
+---
+
+## 9. Reproducibility and Repository Structure
+
+The analysis is implemented in R/RStudio. The repository contains the analytical code, processed results, and graphical outputs.
+
+The workflow is intended to support reproducibility and further methodological development in quantitative fluvial geomorphology.
+
+**Author:** Ahmet Solmaz  
+**Repository:** [GitHub project repository](https://github.com/ahmetsolmaz2134/Fluvial-Network-Organization-and-Valley-Morphometry-across-the-Ergani-ermik-Fold-Belt-T-rkiye)
+
+---
+
+*Note: Figure references, numerical tables, and methodological descriptions should be checked against the final exported figures, workbook, and R code before publication or academic submission.*
